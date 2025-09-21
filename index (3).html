@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Bean & Tea Leaf - Premium Coffee & Tea</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2c1810;
+            background-color: #faf8f5;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background: linear-gradient(135deg, #6b4423, #8b5a2b);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f4f1eb;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+
+        .logo::before {
+            content: "☕";
+            margin-right: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #f4f1eb;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: #f4f1eb;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Container */
+        .page-container {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Home Page */
+        .hero {
+            background: linear-gradient(rgba(107,68,35,0.8), rgba(139,90,43,0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23d2b48c" width="1200" height="600"/><circle cx="200" cy="150" r="50" fill="%23cd853f" opacity="0.3"/><circle cx="800" cy="400" r="80" fill="%23deb887" opacity="0.2"/><circle cx="1000" cy="200" r="60" fill="%23f4a460" opacity="0.25"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #f4f1eb;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #d4a574, #b8956a);
+            color: #2c1810;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Specials Section */
+        .specials {
+            background: linear-gradient(135deg, #f4f1eb, #e8e2d5);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .specials h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #6b4423;
+        }
+
+        .specials h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #d4a574, #b8956a);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .specials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .special-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .special-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .special-item h3 {
+            color: #6b4423;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .special-item .price {
+            color: #d4a574;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        /* Page Content Styles */
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: #6b4423;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #8b5a2b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Menu Page Styles */
+        .menu-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .menu-category {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e8e2d5;
+        }
+
+        .category-header h2 {
+            font-size: 2rem;
+            color: #6b4423;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info h3 {
+            color: #6b4423;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .item-info p {
+            color: #8b5a2b;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .item-price {
+            color: #d4a574;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-left: 1rem;
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #6b4423, #8b5a2b);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .add-to-cart-btn:hover {
+            background: linear-gradient(135deg, #8b5a2b, #6b4423);
+            transform: translateY(-2px);
+        }
+
+        .cart-link {
+            background: rgba(255,255,255,0.1) !important;
+            border-radius: 20px !important;
+        }
+
+        /* Limited Time Specials */
+        .special-item .limited-tag {
+            background: #dc3545;
+            color: white;
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-right: 10px;
+        }
+        
+        /* Order Status Page Styles */
+        .order-status-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .order-search {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .order-search input {
+            padding: 0.75rem;
+            width: 300px;
+            border: 2px solid #e8e2d5;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+        
+        .order-search button {
+            background: #6b4423;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .order-details-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        
+        .order-details-box h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .order-status-info {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .status-step {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .status-step .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+        }
+        
+        .status-step.active .icon {
+            color: #4CAF50;
+        }
+        
+        .order-item-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 2rem;
+        }
+        
+        .order-item-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #e8e2d5;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Cart Page Styles */
+        .cart-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-info h4 {
+            color: #6b4423;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-info p {
+            color: #8b5a2b;
+            font-size: 0.9rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .qty-btn {
+            background: #d4a574;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .qty-btn:hover {
+            background: #b8956a;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn:hover {
+            background: #c82333;
+        }
+
+        .cart-total {
+            background: linear-gradient(135deg, #6b4423, #8b5a2b);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .cart-total h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, #d4a574, #b8956a);
+            color: #2c1810;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .checkout-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #8b5a2b;
+        }
+
+        .empty-cart h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* About Page Styles */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-text h3 {
+            color: #6b4423;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #d4a574, #b8956a);
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .timeline {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .timeline h3 {
+            color: #6b4423;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border-left: 3px solid #d4a574;
+            background: #faf8f5;
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4a574;
+            margin-right: 2rem;
+            min-width: 80px;
+        }
+
+        /* Contact Page Styles */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .contact-info,
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3,
+        .contact-form h3 {
+            color: #6b4423;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+
+        .contact-item strong {
+            color: #6b4423;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #6b4423;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e8e2d5;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4a574;
+            box-shadow: 0 0 10px rgba(212, 165, 116, 0.2);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #6b4423, #8b5a2b);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .map-container {
+            background: linear-gradient(135deg, #e8e2d5, #d4a574);
+            height: 300px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            color: #6b4423;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, #6b4423, #8b5a2b);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .newsletter h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 400px;
+            margin: 2rem auto 0;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            background: #d4a574;
+            color: #2c1810;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: #b8956a;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c1810;
+            color: #f4f1eb;
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: #d4a574;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #f4f1eb;
+            transform: translateY(-3px);
+        }
+
+        /* Checkout Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #6b4423, #8b5a2b);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .checkout-step {
+            display: none;
+            padding: 2rem;
+        }
+        
+        .checkout-step.active {
+            display: block;
+        }
+        
+        .checkout-step h3 {
+            color: #6b4423;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Confirmation Modal Styles */
+        .confirmation-content {
+            text-align: center;
+            max-width: 450px;
+        }
+        
+        .confirmation-header {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 0.6s ease;
+        }
+        
+        .confirmation-body {
+            padding: 2rem;
+        }
+        
+        .order-details h3 {
+            color: #6b4423;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .delivery-info {
+            margin: 2rem 0;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+        
+        .info-item .icon {
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+        
+        .info-item strong {
+            color: #6b4423;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        .info-item p {
+            color: #666;
+            margin: 0;
+        }
+        
+        .thank-you-message {
+            background: linear-gradient(135deg, #f4f1eb, #e8e2d5);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .thank-you-message p {
+            color: #6b4423;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        /* Pixel Fish Image Style */
+        .pixel-fish {
+            width: 150px;
+            height: auto;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #6b4423;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .page-content {
+                padding: 2rem 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .menu-categories {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .specials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                gap: 1rem;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #6b4423, #8b5a2b);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% {
+                animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+                transform: translate3d(0,0,0);
+            }
+            40%, 43% {
+                animation-timing-function: cubic-bezier(0.755, 0.050, 0.855, 0.060);
+                transform: translate3d(0, -30px, 0);
+            }
+            70% {
+                animation-timing-function: cubic-bezier(0.755, 0.050, 0.855, 0.060);
+                transform: translate3d(0, -15px, 0);
+            }
+            90% {
+                transform: translate3d(0,-4px,0);
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">Coffee Bean & Tea Leaf</div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a onclick="showPage('home')" class="nav-link active">Home</a></li>
+                    <li><a onclick="showPage('menu')" class="nav-link">Menu</a></li>
+                    <li><a onclick="showPage('about')" class="nav-link">About Us</a></li>
+                    <li><a onclick="showPage('contact')" class="nav-link">Contact</a></li>
+                    <li><a onclick="showPage('cart')" class="nav-link cart-link">
+                        🛒 Cart (<span id="cartCount">0</span>)
+                    </a></li>
+                    <li><a onclick="showPage('order-status')" class="nav-link">Status</a></li>
+                </ul>
+                <button class="mobile-menu" id="mobileMenu">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Welcome to Coffee Bean & Tea Leaf</h1>
+                    <p>Where premium coffee meets exceptional tea in perfect harmony. We craft each cup with passion, serving the finest beverages and freshly baked pastries in our cozy neighborhood haven.</p>
+                    <button class="cta-button" onclick="showPage('menu')">Explore Our Menu</button>
+                </div>
+            </section>
+
+            <div class="specials">
+                <h2>Today's Specials</h2>
+                <div class="specials-grid">
+                    <div class="special-item">
+                        <h3>🍂 Autumn Spice Latte</h3>
+                        <p>Our signature blend with cinnamon, nutmeg, and a hint of maple syrup. Perfect for cozy autumn days.</p>
+                        <div class="price">$5.95</div>
+                    </div>
+                    <div class="special-item">
+                        <h3>🫖 Dragon Well Green Tea</h3>
+                        <p>Premium Chinese green tea with delicate, fresh flavor and natural sweetness. Imported directly from Hangzhou.</p>
+                        <div class="price">$4.50</div>
+                    </div>
+                    <div class="special-item">
+                        <h3>🥐 Fresh Almond Croissants</h3>
+                        <p>Buttery, flaky croissants filled with sweet almond cream and topped with sliced almonds. Baked fresh daily.</p>
+                        <div class="price">$3.75</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter">
+                <h3>Join Our Newsletter</h3>
+                <p>Stay updated with our latest blends, seasonal specials, and exclusive offers!</p>
+                <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="menu" class="page">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Our Menu</h1>
+                    <p>Discover our carefully curated selection of premium coffees, fine teas, and freshly baked pastries</p>
+                </div>
+
+                <div class="menu-categories">
+                    <div class="menu-category">
+                        <div class="category-header">
+                            <div class="category-icon">⏳</div>
+                            <h2>Seasonal Delights</h2>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3><span class="limited-tag">Limited</span> Pumpkin Spice Cold Brew</h3>
+                                <p>A cool twist on a classic, with pumpkin spice, vanilla, and a creamy finish.</p>
+                            </div>
+                            <span class="item-price">$5.25</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Pumpkin Spice Cold Brew', 5.25)">Add</button>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3><span class="limited-tag">Limited</span> Peppermint Mocha Latte</h3>
+                                <p>Rich espresso and chocolate with a festive hint of peppermint.</p>
+                            </div>
+                            <span class="item-price">$5.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Peppermint Mocha Latte', 5.50)">Add</button>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3><span class="limited-tag">Limited</span> Gingerbread Cookie</h3>
+                                <p>A spiced gingerbread cookie, perfect for dipping in your coffee.</p>
+                            </div>
+                            <span class="item-price">$3.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Gingerbread Cookie', 3.00)">Add</button>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3><span class="limited-tag">Limited</span> Caramel Apple Cider</h3>
+                                <p>Warm apple cider with a drizzle of caramel, a taste of the orchard.</p>
+                            </div>
+                            <span class="item-price">$4.75</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Caramel Apple Cider', 4.75)">Add</button>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3><span class="limited-tag">Limited</span> Spiced Cranberry Tea</h3>
+                                <p>A vibrant, fruity tea with a warm, spiced finish.</p>
+                            </div>
+                            <span class="item-price">$4.25</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Spiced Cranberry Tea', 4.25)">Add</button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <div class="category-header">
+                            <div class="category-icon">☕</div>
+                            <h2>Coffee Selection</h2>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3>House Blend</h3>
+                                <p>Our signature medium roast with notes of chocolate and caramel</p>
+                            </div>
+                            <span class="item-price">$3.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('House Blend', 3.50)">Add</button>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3>Ethiopian Single Origin</h3>
+                                <p>Light roast with fruity notes and bright acidity</p>
+                            </div>
+                            <span class="item-price">$4.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Ethiopian Single Origin', 4.50)">Add</button>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3>Cold Brew</h3>
+                                <p>Smooth, refreshing, and less acidic than traditional iced coffee</p>
+                            </div>
+                            <span class="item-price">$4.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Cold Brew', 4.00)">Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-category">
+                        <div class="category-header">
+                            <div class="category-icon">🍵</div>
+                            <h2>Tea Collection</h2>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3>Earl Grey Supreme</h3>
+                                <p>Classic black tea with bergamot oil and blue cornflower petals</p>
+                            </div>
+                            <span class="item-price">$3.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Earl Grey Supreme', 3.00)">Add</button>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3>Jasmine Phoenix Pearls</h3>
+                                <p>Hand-rolled green tea pearls scented with jasmine flowers</p>
+                            </div>
+                            <span class="item-price">$5.00</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Jasmine Phoenix Pearls', 5.00)">Add</button>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3>Chamomile Dreams</h3>
+                                <p>Soothing herbal tea perfect for evening relaxation</p>
+                            </div>
+                            <span class="item-price">$3.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Chamomile Dreams', 3.50)">Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-category">
+                        <div class="category-header">
+                            <div class="category-icon">🥐</div>
+                            <h2>Fresh Pastries</h2>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3>Butter Croissant</h3>
+                                <p>Flaky, buttery layers of French pastry perfection</p>
+                            </div>
+                            <span class="item-price">$3.25</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Butter Croissant', 3.25)">Add</button>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3>Blueberry Muffin</h3>
+                                <p>Packed with fresh blueberries and topped with sugar crystals</p>
+                            </div>
+                            <span class="item-price">$3.50</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Blueberry Muffin', 3.50)">Add</button>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h3>Chocolate Éclair</h3>
+                                <p>Choux pastry filled with vanilla cream and topped with chocolate</p>
+                            </div>
+                            <span class="item-price">$4.25</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Chocolate Éclair', 4.25)">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="about" class="page">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Our Story</h1>
+                    <p>From a small family roastery to your favorite neighborhood café</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3>Crafting Perfect Moments Since 1998</h3>
+                        <p>Coffee Bean & Tea Leaf began as a dream shared by two friends who believed that every cup should be an experience. What started as a small roastery has grown into a beloved community gathering place.</p>
+                        <p>We source our beans directly from farmers who share our commitment to quality and sustainability. Each batch is carefully roasted to bring out its unique characteristics.</p>
+                        <p>Our tea collection is curated from the finest gardens around the world, offering everything from traditional blends to rare single-estate varieties.</p>
+                    </div>
+                    <div class="about-image">☕</div>
+                </div>
+
+                <div class="timeline">
+                    <h3>Our Journey</h3>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1998</span>
+                        <div>Founded as a small family roastery</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2005</span>
+                        <div>Opened our first café location</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2012</span>
+                        <div>Launched direct trade partnerships with coffee farmers</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2020</span>
+                        <div>Introduced our premium tea collection</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact" class="page">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Get in Touch</h1>
+                    <p>We'd love to hear from you!</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div>
+                                <strong>Address</strong>
+                                123 Coffee Street<br>
+                                Brew City, BC 12345
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <div>
+                                <strong>Phone</strong>
+                                (555) 123-4567
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <div>
+                                <strong>Email</strong>
+                                hello@coffeebeantea.com
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">🕐</span>
+                            <div>
+                                <strong>Hours</strong>
+                                Mon-Fri: 7am - 8pm<br>
+                                Sat-Sun: 8am - 9pm
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h3>Send us a Message</h3>
+                        <form onsubmit="handleContactForm(event)">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" id="contactName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="contactEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Message</label>
+                                <textarea id="contactMessage" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <div>📍</div>
+                    <p>Find us in the heart of downtown Brew City</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="cart" class="page">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Your Cart</h1>
+                    <p>Review your order before checkout</p>
+                </div>
+
+                <div class="cart-container">
+                    <div id="cartItems"></div>
+                    <div id="cartSummary"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="order-status" class="page">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Order Status</h1>
+                    <p>Enter your order number to track its progress.</p>
+                </div>
+                
+                <div class="order-status-container">
+                    <div class="order-search">
+                        <input type="text" id="orderNumberInput" placeholder="Enter Order Number" />
+                        <button onclick="trackOrder()">Track Order</button>
+                    </div>
+                    
+                    <div id="orderStatusDisplay" class="order-details-box" style="display: none;">
+                        <h3>Order <span id="displayedOrderNumber"></span></h3>
+                        
+                        <div class="order-status-info">
+                            <div id="statusPlaced" class="status-step active">
+                                <div class="icon">✅</div>
+                                <span>Placed</span>
+                            </div>
+                            <div id="statusPreparing" class="status-step">
+                                <div class="icon">☕</div>
+                                <span>Preparing</span>
+                            </div>
+                            <div id="statusDelivery" class="status-step">
+                                <div class="icon">🚚</div>
+                                <span>Delivery</span>
+                            </div>
+                            <div id="statusDelivered" class="status-step">
+                                <div class="icon">🎁</div>
+                                <span>Delivered</span>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <img src="Gemini_Generated_Image_xmgdhrxmgdhrxmgd-removebg-preview.png" alt="Pixel Fish" class="pixel-fish">
+                            <p style="color: #6b4423;" id="orderStatusText">We're working hard to get your order ready!</p>
+                        </div>
+                        
+                        <h4>Order Details:</h4>
+                        <ul id="orderItemList" class="order-item-list"></ul>
+                        <p style="text-align: right; font-weight: bold;">Total: <span id="orderTotal"></span></p>
+                        <p style="text-align: right; color: #8b5a2b; font-size: 0.9em;">Estimated Delivery: <span id="estimatedDelivery"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">🐦</a>
+        </div>
+        <p>&copy; 2024 Coffee Bean & Tea Leaf. All rights reserved.</p>
+    </footer>
+
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Store for active orders (in a real app this would be a database)
+        let activeOrders = {};
+        
+        // Cart functionality
+        let cart = [];
+        
+        // Page navigation
+        function showPage(pageName, orderNumber = null) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const selectedPage = document.getElementById(pageName);
+            if (selectedPage) {
+                setTimeout(() => {
+                    selectedPage.classList.add('active');
+                }, 10);
+            }
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const linkText = link.textContent.toLowerCase();
+                if (linkText.includes(pageName) || (pageName === 'home' && linkText.includes('home'))) {
+                    link.classList.add('active');
+                } else if (pageName === 'order-status' && linkText.includes('status')) {
+                    link.classList.add('active');
+                }
+            });
+            
+            document.getElementById('navLinks').classList.remove('active');
+            
+            if (pageName === 'cart') {
+                displayCart();
+            }
+            
+            if (pageName === 'order-status' && orderNumber) {
+                document.getElementById('orderNumberInput').value = orderNumber;
+                trackOrder(orderNumber);
+            }
+            
+            window.scrollTo(0, 0);
+        }
+        
+        // Add to cart function
+        function addToCart(itemName, price) {
+            const existingItem = cart.find(item => item.name === itemName);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    name: itemName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            showNotification('Item added to cart!');
+        }
+        
+        // Update cart count
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        // Display cart items
+        function displayCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartSummaryDiv = document.getElementById('cartSummary');
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = `
+                    <div class="empty-cart">
+                        <h3>Your cart is empty</h3>
+                        <p>Add some delicious items from our menu!</p>
+                        <button class="cta-button" onclick="showPage('menu')">Browse Menu</button>
+                    </div>
+                `;
+                cartSummaryDiv.innerHTML = '';
+                return;
+            }
+            
+            let cartHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>${item.price.toFixed(2)} each</p>
+                            <div class="quantity-controls">
+                                <button class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <span>Quantity: ${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="font-size: 1.2rem; font-weight: bold; color: #d4a574;">${itemTotal.toFixed(2)}</p>
+                            <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItemsDiv.innerHTML = cartHTML;
+            
+            cartSummaryDiv.innerHTML = `
+                <div class="cart-total">
+                    <h3>Total: ${total.toFixed(2)}</h3>
+                    <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+                </div>
+            `;
+        }
+        
+        // Update quantity
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            updateCartCount();
+            displayCart();
+        }
+        
+        // Remove from cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            displayCart();
+            showNotification('Item removed from cart');
+        }
+        
+        // Proceed to checkout
+        function proceedToCheckout() {
+            if (cart.length > 0) {
+                showCheckoutModal();
+            }
+        }
+
+        // Show checkout modal
+        function showCheckoutModal() {
+            const modal = document.createElement('div');
+            modal.id = 'checkoutModal';
+            modal.innerHTML = `
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Checkout</h2>
+                            <button class="close-modal" onclick="closeCheckoutModal()">&times;</button>
+                        </div>
+                        <div id="checkoutStep1" class="checkout-step active">
+                            <h3>Payment Details</h3>
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" id="cardholderName" placeholder="John Doe" required>
+                            </div>
+                            <button type="button" class="checkout-btn" onclick="proceedToAddress()">Continue to Address</button>
+                        </div>
+                        <div id="checkoutStep2" class="checkout-step">
+                            <h3>Delivery Address</h3>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Street Address</label>
+                                <input type="text" id="streetAddress" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Province</label>
+                                    <input type="text" id="province" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Postal Code</label>
+                                    <input type="text" id="postalCode" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="phoneNumber" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Special Instructions (Optional)</label>
+                                <textarea id="specialInstructions" rows="3" placeholder="Any special delivery instructions..."></textarea>
+                            </div>
+                            <button type="button" class="checkout-btn" onclick="completeOrder()">Place Order</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            setTimeout(() => {
+                addCardFormatting();
+            }, 100);
+        }
+
+        // Close checkout modal
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Credit card number validation (Luhn Algorithm)
+        function validateCardNumber(number) {
+            const cleanedNumber = number.replace(/\s/g, '');
+            if (!/^\d+$/.test(cleanedNumber)) return false; // Contains only digits
+
+            // Check for specific card types
+            const isVisa = /^4[0-9]{12}(?:[0-9]{3})?$/.test(cleanedNumber);
+            const isMastercard = /^5[1-5][0-9]{14}$/.test(cleanedNumber);
+            const isAmex = /^3[47][0-9]{13}$/.test(cleanedNumber);
+
+            if (!isVisa && !isMastercard && !isAmex) {
+                return false;
+            }
+
+            let sum = 0;
+            let alternate = false;
+            for (let i = cleanedNumber.length - 1; i >= 0; i--) {
+                let digit = parseInt(cleanedNumber[i], 10);
+                if (alternate) {
+                    digit *= 2;
+                    if (digit > 9) {
+                        digit = (digit % 10) + 1;
+                    }
+                }
+                sum += digit;
+                alternate = !alternate;
+            }
+
+            return sum % 10 === 0;
+        }
+
+        // Proceed to address step
+        function proceedToAddress() {
+            const cardNumber = document.getElementById('cardNumber').value.trim();
+            const expiryDate = document.getElementById('expiryDate').value.trim();
+            const cvv = document.getElementById('cvv').value.trim();
+            const cardholderName = document.getElementById('cardholderName').value.trim();
+            
+            if (!cardNumber || !expiryDate || !cvv || !cardholderName) {
+                showNotification('Please fill in all payment details');
+                return;
+            }
+
+            if (!validateCardNumber(cardNumber)) {
+                showNotification('Please enter a valid Visa, Mastercard, or American Express card number');
+                return;
+            }
+            
+            // Check expiry date format and a basic future date check
+            const [month, year] = expiryDate.split('/').map(s => parseInt(s, 10));
+            const currentYear = new Date().getFullYear() % 100;
+            const currentMonth = new Date().getMonth() + 1;
+
+            if (expiryDate.length !== 5 || month < 1 || month > 12 || year < currentYear || (year === currentYear && month < currentMonth)) {
+                showNotification('Please enter a valid expiry date (MM/YY)');
+                return;
+            }
+            
+            if (cvv.length < 3) {
+                showNotification('Please enter a valid CVV');
+                return;
+            }
+            
+            // Move to address step
+            document.getElementById('checkoutStep1').classList.remove('active');
+            document.getElementById('checkoutStep2').classList.add('active');
+        }
+
+        // Complete order
+        function completeOrder() {
+            // Validate address form
+            const fullName = document.getElementById('fullName').value.trim();
+            const streetAddress = document.getElementById('streetAddress').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const province = document.getElementById('province').value.trim();
+            const postalCode = document.getElementById('postalCode').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            
+            if (!fullName || !streetAddress || !city || !province || !postalCode || !phoneNumber) {
+                showNotification('Please fill in all required address fields');
+                return;
+            }
+
+            // Basic postal code validation for US and Canada
+            const cleanedPostalCode = postalCode.replace(/\s/g, '').toUpperCase();
+            const isUSPostalCode = /^\d{5}(?:[-\s]\d{4})?$/.test(cleanedPostalCode);
+            const isCanadianPostalCode = /^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(cleanedPostalCode);
+
+            if (!isUSPostalCode && !isCanadianPostalCode) {
+                showNotification('Please enter a valid US or Canadian postal code');
+                return;
+            }
+            
+            // Generate random delivery time (15-45 minutes)
+            const deliveryMinutes = Math.floor(Math.random() * 31) + 15;
+            const deliveryTime = new Date(Date.now() + deliveryMinutes * 60000);
+            const timeString = deliveryTime.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            // Generate order number
+            const orderNumber = 'CBT-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            
+            // Calculate total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // NEW: Save the order to our "database" and local storage
+            const orderData = {
+                items: cart,
+                total: total,
+                orderNumber: orderNumber,
+                deliveryTime: timeString,
+                deliveryTimestamp: deliveryTime.getTime(),
+                status: 'Placed',
+                placedAt: new Date().getTime()
+            };
+            
+            activeOrders[orderNumber] = orderData;
+            localStorage.setItem('activeOrders', JSON.stringify(activeOrders));
+
+            // Close checkout modal
+            closeCheckoutModal();
+            
+            // Show order confirmation
+            showOrderConfirmation(orderNumber, timeString, total);
+            
+            // Clear cart
+            cart = [];
+            updateCartCount();
+        }
+
+        // Show order confirmation
+        function showOrderConfirmation(orderNumber, deliveryTime, total) {
+            const confirmationModal = document.createElement('div');
+            confirmationModal.id = 'confirmationModal';
+            confirmationModal.innerHTML = `
+                <div class="modal-overlay">
+                    <div class="modal-content confirmation-content">
+                        <div class="confirmation-header">
+                            <div class="success-icon">✅</div>
+                            <h2>Order Confirmed!</h2>
+                        </div>
+                        <div class="confirmation-body">
+                            <div class="order-details">
+                                <h3>Order #${orderNumber}</h3>
+                                <div class="delivery-info">
+                                    <div class="info-item">
+                                        <span class="icon">🚚</span>
+                                        <div>
+                                            <strong>Estimated Delivery</strong>
+                                            <p>${deliveryTime}</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="icon">💰</span>
+                                        <div>
+                                            <strong>Total Paid</strong>
+                                            <p>${total.toFixed(2)}</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="icon">📱</span>
+                                        <div>
+                                            <strong>Status</strong>
+                                            <p>Preparing your order...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="thank-you-message">
+                                    <p>Thank you for choosing Coffee Bean & Tea Leaf! We're preparing your order with love and it will be delivered fresh to your door.</p>
+                                </div>
+                                <button class="checkout-btn" onclick="closeConfirmationModal('${orderNumber}')">Track My Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(confirmationModal);
+        }
+
+        // Close confirmation modal and navigate to status page
+        function closeConfirmationModal(orderNumber) {
+            const modal = document.getElementById('confirmationModal');
+            if (modal) {
+                modal.remove();
+            }
+            showPage('order-status', orderNumber);
+        }
+
+        // NEW: Order tracking functionality
+        function trackOrder(orderNumber = null) {
+            const orderNumberInput = document.getElementById('orderNumberInput');
+            const orderStatusDisplay = document.getElementById('orderStatusDisplay');
+            const orderStatusText = document.getElementById('orderStatusText');
+            const orderNumberToTrack = orderNumber || orderNumberInput.value.trim().toUpperCase();
+            
+            activeOrders = JSON.parse(localStorage.getItem('activeOrders')) || {};
+            const order = activeOrders[orderNumberToTrack];
+            
+            if (!order) {
+                showNotification('Order not found. Please check the order number.');
+                orderStatusDisplay.style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('displayedOrderNumber').textContent = order.orderNumber;
+            document.getElementById('estimatedDelivery').textContent = order.deliveryTime;
+            document.getElementById('orderTotal').textContent = order.total.toFixed(2);
+            
+            // Display items
+            const orderItemList = document.getElementById('orderItemList');
+            orderItemList.innerHTML = '';
+            order.items.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${item.name} (x${item.quantity})</span><span>$${(item.price * item.quantity).toFixed(2)}</span>`;
+                orderItemList.appendChild(li);
+            });
+            
+            // Simulate status update over time
+            const now = new Date().getTime();
+            const elapsed = now - order.placedAt;
+            const deliveryTime = new Date(order.deliveryTimestamp);
+            
+            let status = 'Placed';
+            if (elapsed > 5 * 60 * 1000) { // 5 minutes
+                status = 'Preparing';
+            }
+            if (elapsed > 15 * 60 * 1000) { // 15 minutes
+                status = 'Delivery';
+            }
+            if (now > deliveryTime.getTime()) {
+                status = 'Delivered';
+                orderStatusText.textContent = 'Your order has arrived!';
+            } else {
+                orderStatusText.textContent = `We're working hard to get your order ready!`;
+            }
+            
+            // Update status icons
+            const statusSteps = document.querySelectorAll('.status-step');
+            statusSteps.forEach(step => step.classList.remove('active'));
+            
+            document.getElementById('statusPlaced').classList.add('active');
+            if (status === 'Preparing' || status === 'Delivery' || status === 'Delivered') {
+                document.getElementById('statusPreparing').classList.add('active');
+            }
+            if (status === 'Delivery' || status === 'Delivered') {
+                document.getElementById('statusDelivery').classList.add('active');
+            }
+            if (status === 'Delivered') {
+                document.getElementById('statusDelivered').classList.add('active');
+            }
+            
+            orderStatusDisplay.style.display = 'block';
+        }
+
+        // Card formatting functions
+        function formatCardNumber(input) {
+            let value = input.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            let formattedInputValue = value.match(/.{1,4}/g)?.join(' ');
+            if (formattedInputValue && value.length > 0) {
+                input.value = formattedInputValue;
+            } else {
+                input.value = value;
+            }
+        }
+
+        function formatExpiryDate(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            input.value = value;
+        }
+
+        // Add event listeners for card formatting when modal is created
+        function addCardFormatting() {
+            const cardNumberInput = document.getElementById('cardNumber');
+            const expiryDateInput = document.getElementById('expiryDate');
+            const cvvInput = document.getElementById('cvv');
+
+            if (cardNumberInput) {
+                cardNumberInput.addEventListener('input', function(e) {
+                    formatCardNumber(this);
+                });
+                cardNumberInput.addEventListener('keypress', function(e) {
+                    if (!/[0-9\s]/.test(String.fromCharCode(e.keyCode))) {
+                        e.preventDefault();
+                    }
+                });
+            }
+
+            if (expiryDateInput) {
+                expiryDateInput.addEventListener('input', function(e) {
+                    formatExpiryDate(this);
+                });
+                expiryDateInput.addEventListener('keypress', function(e) {
+                    if (!/[0-9\/]/.test(String.fromCharCode(e.keyCode))) {
+                        e.preventDefault();
+                    }
+                });
+            }
+
+            if (cvvInput) {
+                cvvInput.addEventListener('input', function(e) {
+                    this.value = this.value.replace(/\D/g, '');
+                });
+                cvvInput.addEventListener('keypress', function(e) {
+                    if (!/[0-9]/.test(String.fromCharCode(e.keyCode))) {
+                        e.preventDefault();
+                    }
+                });
+            }
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            let notification = document.getElementById('notification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'notification';
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: linear-gradient(135deg, #6b4423, #8b5a2b);
+                    color: white;
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                    z-index: 2000;
+                    opacity: 0;
+                    transform: translateX(100%);
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(notification);
+            }
+            
+            notification.textContent = message;
+            notification.style.opacity = '1';
+            notification.style.transform = 'translateX(0)';
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+            }, 3000);
+        }
+
+        // New email validation function
+        function validateEmail(email) {
+            const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        }
+        
+        // Handle newsletter form
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const emailInput = event.target.querySelector('input[type="email"]');
+            
+            if (!validateEmail(emailInput.value)) {
+                showNotification('Please enter a valid email address.');
+                return;
+            }
+            
+            showNotification('Thank you for subscribing to our newsletter!');
+            event.target.reset();
+        }
+        
+        // Handle contact form
+        function handleContactForm(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('contactEmail');
+            
+            if (!validateEmail(emailInput.value)) {
+                showNotification('Please enter a valid email address.');
+                return;
+            }
+            
+            showNotification('Thank you for your message! We\'ll get back to you soon.');
+            event.target.reset();
+        }
+        
+        // Mobile menu toggle
+        document.getElementById('mobileMenu').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Scroll to top functionality
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollButton = document.getElementById('scrollToTop');
+            if (window.pageYOffset > 300) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+        
+        // Initialize
+        updateCartCount();
+    </script>
+</body>
+</html>
